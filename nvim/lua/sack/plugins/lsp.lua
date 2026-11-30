@@ -67,8 +67,18 @@ return {
 		vim.lsp.config("clojure_lsp", {
 			capabilities = capabilities,
 		})
+
+		vim.lsp.config("tinymist", {
+			capabilities = capabilities,
+			settings = {
+				formatterMode = "typstyle",
+				exportPdf = "onSave",
+			},
+		})
+
 		vim.lsp.enable("lua_ls")
 		vim.lsp.enable("nil_ls")
 		vim.lsp.enable("clojure_lsp")
+		vim.lsp.enable("tinymist")
 	end,
 }

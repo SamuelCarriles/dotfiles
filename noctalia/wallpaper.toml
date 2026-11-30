@@ -11,7 +11,7 @@ transition_on_startup = true   # animate the first wallpaper at shell startup (v
 
 # Directory browsed by the wallpaper picker panel. Leave empty to use the
 # standard XDG Pictures directory (from `XDG_PICTURES_DIR` or `user-dirs.dirs`).
-directory           = ""
+directory           = "~/Pictures"
 # Theme-aware directories (used when theme mode is Light/Dark; Auto falls back to directory)
 # directory_light     = "/home/user/Wallpapers/Light"
 # directory_dark      = "/home/user/Wallpapers/Dark"

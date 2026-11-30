@@ -28,6 +28,9 @@
         wget
         curl
         gnutar
+
+        # Escritura
+        typst
       ];
     };
   };

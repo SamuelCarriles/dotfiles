@@ -6,11 +6,13 @@
       # Formatters
       stylua
       nixfmt
+      typstyle
 
       # LSPs
       nil
       lua-language-server
       clojure-lsp
+      tinymist
 
       # Tools
       tree-sitter
