@@ -16,7 +16,18 @@
         plugins = [ pkgs.thunar-volman ];
       };
       niri.enable = true;
-      dconf.enable = true;
+      dconf = {
+        enable = true;
+        profiles.user.databases = [
+          {
+            settings = {
+              "org/gnome/desktop/interface" = {
+                icon-theme = "Papirus-Dark";
+              };
+            };
+          }
+        ];
+      };
     };
 
     environment = {
