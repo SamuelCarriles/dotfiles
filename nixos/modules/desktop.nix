@@ -1,23 +1,32 @@
 {
   flake.modules.nixos.desktop = { pkgs, ... }: {
-    # Enable the X11 windowing system.
-    # You can disable this if you're only using the Wayland session.
-    services.xserver.enable = false;
+    services = {
+      # Enable the X11 windowing system.
+      # You can disable this if you're only using the Wayland session.
+      xserver.enable = false;
+      displayManager.ly.enable = true;
+      udisks2.enable = true;
+      gvfs.enable = true;
 
-    services.displayManager.ly.enable = true;
-    services.udisks2.enable = true;
-    services.gvfs.enable = true;
-
-    programs.thunar = {
-      enable = true;
-      plugins = [ pkgs.thunar-volman ];
     };
-    services.tumbler.enable = true;
 
-    programs.niri.enable = true;
+    programs = {
+      thunar = {
+        enable = true;
+        plugins = [ pkgs.thunar-volman ];
+      };
+      niri.enable = true;
+      dconf.enable = true;
+    };
 
     environment = {
-      sessionVariables.NIXOS_OZONE_WL = "1";
+      sessionVariables = {
+        NIXOS_OZONE_WL = "1";
+        XDG_DATA_DIRS = [
+          "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+        ];
+
+      };
 
       systemPackages = with pkgs; [
         alacritty
@@ -28,6 +37,17 @@
         adw-gtk3
         papirus-icon-theme
         glib
+        gsettings-desktop-schemas
+
+        # Para cambiar de cursores con plugin de noctalia
+        (python3.withPackages (
+          ps: with ps; [
+            win2xcur
+            wand
+          ]
+        ))
+        imagemagick
+        zenity
       ];
     };
   };

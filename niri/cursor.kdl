@@ -1,0 +1,9 @@
+// Managed by the Noctalia cursor plugin - edits here are overwritten.
+cursor {
+    xcursor-theme "phinger-cursors-light-left"
+    xcursor-size 32
+}
+environment {
+    XCURSOR_THEME "phinger-cursors-light-left"
+    XCURSOR_SIZE "32"
+}

@@ -10,3 +10,6 @@ include "binds/navigation.kdl"
 include "binds/windows.kdl"
 include "binds/system.kdl"
 include "noctalia.kdl"
+
+// Managed by the Noctalia cursor plugin - edits here are overwritten.
+include "cursor.kdl"
