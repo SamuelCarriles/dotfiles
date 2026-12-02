@@ -10,10 +10,9 @@
         gh
 
         # Clojure
-        clojure
+        (clojure.override { jdk = temurin-bin-25; })
         babashka
         bbin
-        temurin-bin-25
 
         # Compilación
         gcc

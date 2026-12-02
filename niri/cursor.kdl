@@ -1,9 +1,9 @@
 // Managed by the Noctalia cursor plugin - edits here are overwritten.
 cursor {
-    xcursor-theme "Qogir-white-Cursors"
+    xcursor-theme "Qogir-Cursors"
     xcursor-size 48
 }
 environment {
-    XCURSOR_THEME "Qogir-white-Cursors"
+    XCURSOR_THEME "Qogir-Cursors"
     XCURSOR_SIZE "48"
 }
