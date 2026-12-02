@@ -2,8 +2,11 @@
   flake.modules.nixos.shell = { pkgs, ... }: {
     programs.nh = {
       enable = true;
-      clean.enable = true;
-      clean.extraArgs = "--keep-since 4d --keep 3";
+      clean = {
+        enable = true;
+        dates = "weekly";
+        extraArgs = "--keep 3";
+      };
       flake = "/home/sack/dotfiles/nixos"; # sets NH_OS_FLAKE variable for you
     };
     environment = {
