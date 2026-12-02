@@ -7,6 +7,7 @@
       displayManager.ly.enable = true;
       udisks2.enable = true;
       gvfs.enable = true;
+      tumbler.enable = true;
 
     };
 
@@ -22,7 +23,7 @@
           {
             settings = {
               "org/gnome/desktop/interface" = {
-                icon-theme = "Papirus-Dark";
+                icon-theme = "Papirus";
               };
             };
           }
@@ -33,10 +34,8 @@
     environment = {
       sessionVariables = {
         NIXOS_OZONE_WL = "1";
-        XDG_DATA_DIRS = [
-          "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
-        ];
-
+        # Esto es para el plugin de noctalia que maneja los cursores
+        GSETTINGS_SCHEMA_DIR = "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas";
       };
 
       systemPackages = with pkgs; [
@@ -48,8 +47,8 @@
         adw-gtk3
         papirus-icon-theme
         glib
-        gsettings-desktop-schemas
 
+        # Para cursores
         # Para cambiar de cursores con plugin de noctalia
         (python3.withPackages (
           ps: with ps; [
@@ -59,6 +58,14 @@
         ))
         imagemagick
         zenity
+        phinger-cursors
+        bibata-cursors
+        volantes-cursors
+        vimix-cursors
+        capitaine-cursors
+
+        # Para previews
+        ffmpegthumbnailer
       ];
     };
   };

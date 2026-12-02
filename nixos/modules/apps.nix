@@ -5,6 +5,7 @@
       obsidian
       telegram-desktop
       proton-vpn
+      bitwarden-desktop
       localsend
       onlyoffice-desktopeditors
       ardour
