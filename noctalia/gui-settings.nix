@@ -39,6 +39,16 @@ let
         type = "caffeine";
       }
     ];
+    desktop_widgets = {
+      grid = {
+        cell_size = 16;
+        major_interval = 4;
+        visible = true;
+      };
+      schema_version = 2;
+      widget = { };
+      widget_order = [ ];
+    };
     location.auto_locate = true;
     lockscreen_widgets = {
       enabled = true;
@@ -154,6 +164,7 @@ let
     theme = {
       builtin = "Catppuccin";
       community_palette = "Solarized";
+      mode = "dark";
       source = "wallpaper";
       templates = {
         builtin_ids = [ "alacritty" "gtk3" "niri" ];
