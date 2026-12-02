@@ -1,12 +1,12 @@
 binds {
 // Core Noctalia binds
-    Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
-    Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+    Mod+Space hotkey-overlay-title="Apps Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+S hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Ctrl+S hotkey-overlay-title="Settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Alt+Tab hotkey-overlay-title="Switch window" { spawn-sh "noctalia msg window-switcher hold"; }
 
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+Return { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "alacritty"; }
     Mod+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
     Mod+Shift+Q hotkey-overlay-title="Display session panel" { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+B hotkey-overlay-title="Open Chromium browser" { spawn-sh "chromium"; }
