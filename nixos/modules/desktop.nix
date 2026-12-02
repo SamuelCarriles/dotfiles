@@ -63,6 +63,7 @@
         volantes-cursors
         vimix-cursors
         capitaine-cursors
+        layan-cursors
 
         # Para previews
         ffmpegthumbnailer
