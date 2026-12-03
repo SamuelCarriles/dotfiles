@@ -9,6 +9,7 @@
       localsend
       onlyoffice-desktopeditors
       ardour
+      inkscape
     ];
   };
 }

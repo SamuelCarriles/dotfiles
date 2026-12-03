@@ -1,9 +1,9 @@
 // Managed by the Noctalia cursor plugin - edits here are overwritten.
 cursor {
-    xcursor-theme "Fluent"
+    xcursor-theme "Fluent-dark"
     xcursor-size 40
 }
 environment {
-    XCURSOR_THEME "Fluent"
+    XCURSOR_THEME "Fluent-dark"
     XCURSOR_SIZE "40"
 }
