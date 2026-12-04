@@ -1,36 +1,45 @@
+{ inputs, ... }:
 {
-  flake.modules.nixos.dev = { pkgs, ... }: {
-    programs.direnv.enable = true; # activar direnv
-    environment = {
-      localBinInPath = true; # para que los scripts de bbin puedan correr bien
-      systemPackages = with pkgs; [
-        # Git
-        git
-        lazygit
-        gh
+  flake.modules.nixos.dev =
+    { pkgs, ... }:
+    let
+      unstable = import inputs.nixpkgs-unstable {
+        system = pkgs.stdenv.hostPlatform.system;
+      };
+    in
 
-        # Clojure
-        (clojure.override { jdk = temurin-bin-25; })
-        babashka
-        bbin
+    {
+      programs.direnv.enable = true; # activar direnv
+      environment = {
+        localBinInPath = true; # para que los scripts de bbin puedan correr bien
+        systemPackages = with pkgs; [
+          # Git
+          git
+          lazygit
+          gh
 
-        # Compilación
-        gcc
-        gnumake
+          # Clojure
+          (clojure.override { jdk = temurin-bin-25; })
+          unstable.babashka-unwrapped
+          bbin
 
-        # Búsqueda
-        ripgrep
-        fd
+          # Compilación
+          gcc
+          gnumake
 
-        # Descargas y archivos
-        unzip
-        wget
-        curl
-        gnutar
+          # Búsqueda
+          ripgrep
+          fd
 
-        # Escritura
-        typst
-      ];
+          # Descargas y archivos
+          unzip
+          wget
+          curl
+          gnutar
+
+          # Escritura
+          typst
+        ];
+      };
     };
-  };
 }
