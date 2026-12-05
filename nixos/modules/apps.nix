@@ -8,12 +8,13 @@
       };
     in
     {
+      programs.thunderbird.enable = true;
       environment.systemPackages = with pkgs; [
         chromium
         obsidian
         telegram-desktop
         unstable.proton-vpn
-        unstable.bitwarden-desktop
+        bitwarden-desktop
         localsend
         onlyoffice-desktopeditors
         ardour
