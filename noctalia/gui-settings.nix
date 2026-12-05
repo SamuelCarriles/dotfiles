@@ -18,6 +18,14 @@ let
       icon_color = "secondary";
       start = [ "wallpaper" "bar" "workspaces" ];
     };
+    calendar = {
+      account.personal_google = {
+        color = "primary";
+        name = "Personal Calendar";
+        type = "google";
+      };
+      enabled = true;
+    };
     config_version = 14;
     control_center.shortcuts = [
       {
