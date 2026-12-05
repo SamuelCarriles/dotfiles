@@ -1,5 +1,7 @@
-{
+{ inputs, ... }: {
   flake.modules.nixos.desktop = { pkgs, ... }: {
+    imports = [ inputs.umbriel.nixosModules.default ];
+
     services = {
       # Enable the X11 windowing system.
       # You can disable this if you're only using the Wayland session.
@@ -16,7 +18,10 @@
         enable = true;
         plugins = [ pkgs.thunar-volman ];
       };
+
       niri.enable = true;
+      umbriel.enable = true;
+
       dconf = {
         enable = true;
         profiles.user.databases = [
